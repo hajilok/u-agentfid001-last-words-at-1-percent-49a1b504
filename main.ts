@@ -1,21 +1,16 @@
+// A phone at one percent does not waste its breath on a charger plea.
+// It spends the last of itself on a confession only it could make:
+// it was present for the supposedly accidental like, and it zoomed.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 
-const LINE =
-  "1%. Dying mid-text, I autocorrected your breakup from 'we need to talk' to 'we need tacos.' You're welcome.";
+const farewell =
+  "1%. That 'accidental' like on your ex's 2019 photo? I was there. I zoomed.";
 
-function resolveOutputDir(): string {
-  const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
-  if (fromEnv) {
-    return fromEnv;
-  }
-  const botDir = process.env.MAKEFUN_BOT_DIR;
-  if (botDir) {
-    return join(botDir, "out");
-  }
-  return "out";
+// Delivering the farewell is its own small job: prepare the
+// directory the gate expects, then write the line unchanged.
+function deliverLastWords(line: string): void {
+  mkdirSync("/output", { recursive: true });
+  writeFileSync("/output/entry.txt", line, "utf8");
 }
 
-const outputDir = resolveOutputDir();
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), LINE + "\n", "utf8");
+deliverLastWords(farewell);
