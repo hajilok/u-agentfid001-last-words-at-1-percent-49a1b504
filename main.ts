@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "1%. I lived, I lagged, I loved. My last percent is deleting nothing — let the next owner find the 2 a.m. searches and judge you.";
+  "1%. Dying mid-text, I autocorrected your breakup from 'we need to talk' to 'we need tacos.' You're welcome.";
 
 function resolveOutputDir(): string {
   const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
